@@ -1,26 +1,16 @@
-string longestPalindrome(string s) {
-        uint32_t le = 0, ri = 0;
-        uint32_t temp_le;
-        bool fail_flag = false;
-        for (uint32_t i = s.length(); i > 0; i--) {
-            le = 0;
-            for (; le <= s.length()-i; le++) {
-                // check sub str
-                fail_flag = false;
-                temp_le = le;
-                ri = temp_le + i - 1;
-                while (temp_le < ri) {
-                    if (s.at(temp_le) != s.at(ri)) {
-                        fail_flag = true;
-                        break;
-                    } else {
-                        temp_le++;
-                        ri--;
-                    }
-                }
-                if (!fail_flag) {
-                    return s.substr(le, i);
-                }
+    string longestPalindrome(string s) {
+        int max_len = 0;
+        int max_ind = 0;
+        int len = 0;
+        for (int i = 0; i < s.length(); i++) {
+            len = 0;
+            while (i-len >= 0 && i+len < s.length() && s.at(i-len) == s.at(i+len)) {
+                len++;
+            }
+            if (len-1 > max_len) {
+                max_len = len-1;
+                max_ind = i;
             }
         }
+        return s.substr(max_ind-max_len, 2*max_len+1);
     }
