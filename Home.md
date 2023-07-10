@@ -1,31 +1,32 @@
-
 class Solution {
 public:
-    void nextPermutation(vector<int>& nums) {
-
-        if (nums.size() == 1) {
-            return;
-        }
-        int max = nums.back();
-        for (auto j = nums.size()-1 ; j >= 0; j--) {
-            if (nums[j] >= max) {
-                max = nums[j];
-            } else {
-                // find exchange point
-                int sec_large = 200;
-                int exchange_ind;
-                for (auto k = j+1; k < nums.size(); k++) {
-                    if (nums[k] > nums[j] && nums[k] < sec_large) {
-                        sec_large = nums[k];
-                        exchange_ind = k;
-                    }
+    int threeSumClosest(vector<int>& nums, int target) {
+        int le, ri;
+        std::sort(nums.begin(), nums.end());
+        uint32_t sum, ret;
+        uint32_t min_diff = 1e6;
+        
+        for (int i = 0; i < nums.size(); i++) {
+            le = i + 1;
+            ri = nums.size() - 1;
+            while (le < ri) {
+                sum = nums[i] + nums[le] + nums[ri];
+                if (sum < target) {
+                    le++;
+                } else if (sum > target) {
+                    ri--;
+                } else {
+                    break;
                 }
-                std::swap(nums[j], nums[exchange_ind]);
-                std::sort(nums.begin()+j+1, nums.end());
-                return;
             }
+            if (abs(sum-target) < min_diff) {
+                min_diff = abs(sum-target);
+                ret = sum;
+            } else if (sum-target == 0) {
+                return sum;
+            }
+
         }
-        for (auto j = 0; j < nums.size()/2; j++) {
-            std::swap(nums[j], *(nums.end()-1-j));
-        }
-        return;
+        return ret;
+    }
+};
