@@ -1,30 +1,33 @@
 class Solution {
 public:
-    int threeSumClosest(vector<int>& nums, int target) {
-        int le, ri;
-        std::sort(nums.begin(), nums.end());
-        uint32_t sum, ret;
-        uint32_t min_diff = 1e6;
-        
-        for (int i = 0; i < nums.size(); i++) {
-            le = i + 1;
-            ri = nums.size() - 1;
-            while (le < ri) {
-                sum = nums[i] + nums[le] + nums[ri];
-                if (sum < target) {
-                    le++;
-                } else if (sum > target) {
-                    ri--;
-                } else {
-                    break;
+    string intToRoman(int num) {
+        int temp = 0;
+        int count = 0;
+        string ret;
+        string dir = "IVXLCDM";
+        int end_ind = 6;
+        for (int i = 1000; i > 0; i/=10) {
+            temp = num / i;
+            num = num % i;
+
+            if (temp < 4) {
+                for (int j = 0; j < temp; j++) {
+                    ret.push_back(dir[end_ind]);
                 }
+            } else if (temp == 4) {
+                ret.push_back(dir[end_ind]);
+                ret.push_back(dir[end_ind+1]);
+            } else if (temp > 4 && temp < 9) {
+                ret.push_back(dir[end_ind+1]);
+                for (int j = 0; j < temp-5; j++) {
+                    ret.push_back(dir[end_ind]);
+                }
+            } else if (temp == 9) {
+                ret.push_back(dir[end_ind]);
+                ret.push_back(dir[end_ind+2]);
             }
-            if (abs(sum-target) < min_diff) {
-                min_diff = abs(sum-target);
-                ret = sum;
-            } else if (sum-target == 0) {
-                return sum;
-            }
+
+            end_ind = end_ind - 2;
 
         }
         return ret;
