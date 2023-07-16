@@ -1,20 +1,41 @@
+
 class Solution {
 public:
-    int removeElement(vector<int>& nums, int val) {
-        int ptr = nums.size()-1;
-        int j = 0;
-        for (; j <= ptr; j++) {
-            if (nums.at(j) == val) {
-                while (ptr >= 0 && nums.at(ptr) == val) {
-                    ptr--;
-                }
-                if (j < ptr) {
-                    swap(nums.at(j), nums.at(ptr));
+    bool isValid(string s) {
+        std::stack<char> temp;
+        if (s[0] == ')' || s[0] == ']' || s[0] == '}') {
+            return false;
+        }
+
+        for (auto ch : s) {
+            if (ch == '(' || ch == '[' || ch == '{') {
+                temp.push(ch);
+            } else if (ch == ')') {
+                if (temp.top() == '(') {
+                    temp.pop();
                 } else {
-                    return j - 1;
+                    return false;
                 }
+            } else if (ch == ']') {
+                if (temp.top() == '[') {
+                    temp.pop();
+                } else {
+                    return false;
+                }
+            } else if (ch == '}') {
+                if (temp.top() == '{') {
+                    temp.pop();
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
             }
         }
-        return j;
+        if (temp.size() == 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 };
