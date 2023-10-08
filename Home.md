@@ -1,40 +1,58 @@
 
 class Solution {
-    // abc,def,ghi,jkl,mno,pqrs,tuv,wxyz
 private:
-    const string letterMap[8] = {
-        "abc",
-        "def", 
-        "ghi", 
-        "jkl", 
-        "mno", 
-        "pqrs", 
-        "tuv", 
-        "wxyz"
-    };
-    vector<string> ret;
-
-    void dfs(vector<string>& ret, int index, const string& digits, string& path) {
-        if (index == digits.size()) {
-            ret.push_back(path);
+    void dp_func(double& ret, vector<int>& nums1, vector<int>& nums2) {
+        if (nums1.size() + nums2.size() == 1) {
+            if (nums1.size() == 0) {
+                ret = nums2[0];
+            } else {
+                ret = nums1[0];
+            }
+            return;
+        } else if (nums1.size() + nums2.size() == 2) {
+            nums1.insert(nums1.end(), nums2.begin(), nums2.end());
+            ret = double(nums1[0] + nums1[1]) / 2;
             return;
         }
 
-        string temp = letterMap[int(digits[index] - '2')];
-        for (int j = 0; j < temp.size(); j++) {
-            path.push_back(temp[j]);
-            dfs(ret, index+1, digits, path);
-            path.pop_back();
+        int nums1_max, nums1_min, nums2_max, nums2_min;
+
+        if (nums1.size() > 0) {
+            nums1_max = nums1.back();
+            nums1_min = nums1.front();
+        } else {
+            nums1_max = -1e7;
+            nums1_min = 1e7;
         }
-        return;
+
+        if (nums2.size() > 0) {
+            nums2_max = nums2.back();
+            nums2_min = nums2.front();
+        } else {
+            nums2_max = -1e7;
+            nums2_min = 1e7;
+        }
+
+        if (nums2_max > nums1_max) {
+            nums2.pop_back();
+        } else {
+            nums1.pop_back();
+        }
+
+        if (nums2_min < nums1_min) {
+            nums2.erase(nums2.begin());
+        } else {
+            nums1.erase(nums1.begin());
+        }
+
+        dp_func(ret, nums1, nums2);
+
+
     }
-
 public:
-    vector<string> letterCombinations(string digits) {
-        if (digits.size() == 0) return ret;
-
-        string path = "";
-        dfs(ret, 0, digits, path);
+    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+        double ret;
+        dp_func(ret, nums1, nums2);
         return ret;
     };
 
