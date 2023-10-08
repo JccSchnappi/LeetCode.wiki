@@ -2,33 +2,31 @@
 class Solution {
 public:
     vector<string> generateParenthesis(int n) {
-        return dp_func(2*n + 1, 0, "");
+        vector<string> ret;
+        dp_func(ret, 2*n, 0, "");
+        return ret; 
 
 
     }
 
 private:
-    vector<string> dp_func(int n, int left_count, string prefix) {
-        n = n-1;
+    void dp_func(vector<string> &ret, int n, int left_count, string prefix) {
         // return branch
         if (n==0) {
-            return vector<string> {prefix};
+            ret.push_back(prefix);
+            return;
         }
         // pruning 
         // 1. n < left_count
         // 2. left_count == 0
         if (n == left_count) {
-            return dp_func(n, --left_count, prefix + ")");
+            dp_func(ret, n - 1, left_count - 1, prefix + ")");
         } else if (left_count == 0) {
-            return dp_func(n, ++left_count, prefix + "(");
-        } else { 
-            vector<string> vec1, vec2, vec3;
-
-            vec1 = dp_func(n, left_count-1, prefix + ")");
-            vec2 = dp_func(n, left_count+1, prefix + "(");
-            vec3.insert(vec3.end(), vec1.begin(), vec1.end());
-            vec3.insert(vec3.end(), vec2.begin(), vec2.end());
-            return vec3;
+            dp_func(ret, n - 1, left_count + 1, prefix + "(");
+        } else {
+            dp_func(ret, n - 1, left_count - 1, prefix + ")");
+            dp_func(ret, n - 1, left_count + 1, prefix + "(");
         }
+        return;
     }
 };
