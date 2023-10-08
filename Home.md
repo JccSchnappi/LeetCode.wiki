@@ -19,27 +19,31 @@ private:
 
         if (nums1.size() > 0) {
             nums1_max = nums1.back();
-            nums1_min = nums1.front();
         } else {
             nums1_max = -1e7;
-            nums1_min = 1e7;
         }
-
         if (nums2.size() > 0) {
             nums2_max = nums2.back();
-            nums2_min = nums2.front();
         } else {
             nums2_max = -1e7;
-            nums2_min = 1e7;
         }
-
-        if (nums2_max > nums1_max) {
+        if (nums2_max >= nums1_max) {
             nums2.pop_back();
         } else {
             nums1.pop_back();
         }
 
-        if (nums2_min < nums1_min) {
+        if (nums1.size() > 0) {
+            nums1_min = nums1.front();
+        } else {
+            nums1_min = 1e7;
+        }
+        if (nums2.size() > 0) {
+            nums2_min = nums2.front();
+        } else {
+            nums2_min = 1e7;
+        }
+        if (nums2_min <= nums1_min) {
             nums2.erase(nums2.begin());
         } else {
             nums1.erase(nums1.begin());
