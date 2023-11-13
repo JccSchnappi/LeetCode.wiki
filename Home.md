@@ -1,4 +1,3 @@
-
 class Solution {
 public:
     int maxArea(vector<int>& height) {
@@ -10,26 +9,18 @@ public:
             }
         }
 
-        int left = 0;
-        int left_ind = 0;
-        for (auto i = 0; i < max_ind; i++) {
-            if ((max_ind - i) * height[i] > left) {
-                left = (max_ind - i) * height[i];
-                left_ind = i;
-            }
-        }
-
-        int right = 0;
+        int ret = 0;
+        int temp;
         int right_ind = max_ind;
-        for (auto i = max_ind; i < height.size(); i++) {
-            if ((i - max_ind) * height[i] > right) {
-                right = (i - max_ind) * height[i];
-                right_ind = i;
+        for (int left_ind = 0; left_ind < max_ind; left_ind++) {
+            for (; right_ind < height.size(); right_ind++) {
+                temp = (right_ind - left_ind) * std::min(height[right_ind], height[left_ind]);
+                if (temp > ret) {
+                    ret = temp;
+                }
             }
         }
-
-        int lAndr = std::min(height[left_ind], height[right_ind]) * (right_ind - left_ind);
-        return std::max(std::max(right, left), lAndr);
+        return ret;
 
     }
 
