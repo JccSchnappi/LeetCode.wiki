@@ -1,29 +1,34 @@
-    int trap(vector<int>& height) {
-        if (height.size() <= 2) {
-            return 0;
-        }
-        int left = 0;
-        int right = 1;
-        int ret = 0;
-        int temp = 0;
-        while (right < height.size()) {
-            if (height[left] > height[right]) {
-                temp += height[left] - height[right];
-            } else {
-                ret += temp;
-                temp = 0;
-                left = right;
-            }
-            right++;
-        }
-        right--;
-        if (temp != 0) {
-            // 最后一个容器right 小于 left
-            vector<int> mini_height(height.begin()+left, height.begin()+right);
-            reverse(mini_height.begin(), mini_height.end());
-            return ret + trap(mini_height);
-        } else {
-            return ret;
-        }
 
+
+class Solution {
+public:
+    string countAndSay(int n) {
+        string ret("1");
+        while (n > 1) {
+            countAdd(ret);
+            n--;
+        }
+        return ret;
     }
+
+private:
+    void countAdd(string& in) {
+        int len = in.size();
+        int count = 1;
+        int val = in.front();
+        for (auto i = 1; i < in.size(); i++) {
+            if (in[i] != val) {
+                in.push_back('0' + count);
+                in.push_back('0' + val);
+                val = in[i];
+                count = 1;
+            } else {
+                count++;
+            }
+        }
+        in.push_back('0' + count);
+        in.push_back(val);
+        in.erase(in.begin(), in.begin() + len);
+    }
+    
+};
