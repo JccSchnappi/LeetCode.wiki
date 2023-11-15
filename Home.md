@@ -13,22 +13,23 @@ public:
 
 private:
     void countAdd(string& in) {
+        string ret;
         int len = in.size();
         int count = 1;
         int val = in.front();
         for (auto i = 1; i < in.size(); i++) {
             if (in[i] != val) {
-                in.push_back('0' + count);
-                in.push_back('0' + val);
+                ret.push_back('0' + count);
+                ret.push_back(val);
                 val = in[i];
                 count = 1;
             } else {
                 count++;
             }
         }
-        in.push_back('0' + count);
-        in.push_back(val);
-        in.erase(in.begin(), in.begin() + len);
+        ret.push_back('0' + count);
+        ret.push_back(val);
+        in = ret;
     }
     
 };
