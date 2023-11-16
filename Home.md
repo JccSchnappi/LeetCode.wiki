@@ -1,25 +1,27 @@
 class Solution {
 public:
-    bool canJump(vector<int>& nums) {
-        return dp(nums, nums.size()-1, 0);
+    int jump(vector<int>& nums) {
+        return dp(nums, nums.size()-1, 0, 0);
     }
 
 private: 
-    bool dp(vector<int>& nums, int right_bound, int step) {
+    int dp(vector<int>& nums, int right_bound, int step, int count) {
         if (right_bound == 0) {
             if (nums[0] >= step) {
-                return true;
+                return count++;
             } else {
-                return false;
+                return 0;
             }
         }
-        for (auto i = right_bound-1; i >= 0; i--) {
+        int ret = 0;
+        for (auto i = 0; i < right_bound; i++) {
             if (nums[i] >= right_bound - i) {
-                return dp(nums, i, right_bound - i);
-            } else {
-                return false;
+                ret = dp(nums, i, right_bound - i, count+1);
+                if (ret != 0) {
+                    return ret;
+                }
             }
         }
-        return false;
+        return 0; //一定有解，理论上不会进这个
     }
 };
