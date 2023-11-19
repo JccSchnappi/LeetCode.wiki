@@ -1,27 +1,36 @@
 class Solution {
 public:
-    int jump(vector<int>& nums) {
-        return dp(nums, nums.size()-1, 0, 0);
-    }
+    int search(vector<int>& nums, int target) {
+        int left = 0;
+        int right = nums.size()-1;
+        int midpoint = 0;
 
-private: 
-    int dp(vector<int>& nums, int right_bound, int step, int count) {
-        if (right_bound == 0) {
-            if (nums[0] >= step) {
-                return count++;
+        while (left < right - 1) {
+            midpoint = (left + right) >> 1;
+            if (target < nums[midpoint]) {
+                if (target > nums[left]) {
+                    right = midpoint;
+                } else if (nums[midpoint] > nums[left]) {    
+                    left = midpoint;
+                } else {
+                    right = midpoint;
+                }
             } else {
-                return 0;
-            }
-        }
-        int ret = 0;
-        for (auto i = 0; i < right_bound; i++) {
-            if (nums[i] >= right_bound - i) {
-                ret = dp(nums, i, right_bound - i, count+1);
-                if (ret != 0) {
-                    return ret;
+                if (nums[midpoint] > nums[left]) {
+                    left = midpoint;
+                } else if (target < nums[right]) {
+                    left = midpoint;
+                } else {
+                    right = midpoint;
                 }
             }
         }
-        return 0; //一定有解，理论上不会进这个
+        if (nums[left] == target) {
+            return left;
+        } else if (nums[right] == target) {
+            return right;
+        } else {
+            return -1;
+        }
     }
 };
