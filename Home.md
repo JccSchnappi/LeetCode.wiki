@@ -1,35 +1,24 @@
 class Solution {
 public:
-    string reverseWords(string s) {
-        int right = s.size() - 1;
-        int left = right;
-        string ret;
+    bool wordPattern(string pattern, string s) {
+        if (s.size() == 1) return true;
 
-        int count = 0;
-
-        while (right >= 0) {
-            
-            if (s[right] == ' ') {
-                right--;
-                left = right;if (count == 2) return ret + to_string(right);
-                continue;
-                
-            }
-            
-            while (left >= 0) {
-                if (s[left] != ' ') {
-                    left--;
-                } else {
-                    break;
+        unordered_map<char, string> dict;
+        int left = 0;
+        int pattern_ind = 0;
+        string word;
+        for (int i = 1; i < s.size(); i++) {
+            if (s[i] == ' ' || i == s.size() - 1) {
+                word = s.substr(left, i-left);
+                if (dict.count(pattern[pattern_ind]) == 0) {
+                    dict.insert(make_pair(pattern[pattern_ind], word));
+                } else if (dict[pattern[pattern_ind]] != word) {
+                    return false;
                 }
+                pattern_ind++;
+                left = i+1;
             }
-            
-            ret = ret + s.substr(left+1, right-left) + " ";
-            right = left;
-            count++;
-            
         }
-        ret.erase(ret.end());
-        return ret;
+        return false;
     }
 };
