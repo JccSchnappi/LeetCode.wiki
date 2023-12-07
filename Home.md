@@ -1,3 +1,4 @@
+
 class Solution {
 public:
     int m, n;
@@ -14,7 +15,6 @@ private:
     void dfs(vector<vector<int>>& temp, int& ret, int start, vector<vector<int>>& students, vector<vector<int>>& mentors) {
         if (start == temp[0].size()) {
             ret = max(ret, calcVal(temp[0], students, mentors));
-            temp.clear();
             return;
         }
         for (int i = 0; i < this->m; i++) {
@@ -29,12 +29,12 @@ private:
 
     int calcVal(vector<int>& temp, vector<vector<int>>& students, vector<vector<int>>& mentors) {
         int ret = 0;
-        int tempA = 0;
-        int tempB = 0;
-        for (int i = 0; i < temp.size(); i++) {
-            tempA = accumulate(students[i].begin(), students[i].end(), 0);
-            tempB = accumulate(mentors[temp[i]].begin(), mentors[temp[i]].end(), 0);
-            ret = ret + min(tempA, tempB) + min(students[i].size() - tempA, students[i].size() - tempB);
+
+        for (int i = 0; i < this->m; i++) {
+            for (int j = 0; j < this->n; j++) {
+                ret = ret + ((students[i][j] == mentors[temp[i]][j]) ? 1 : 0);
+            }
+            
         }
         
         return ret;
