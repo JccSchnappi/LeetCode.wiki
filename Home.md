@@ -1,51 +1,42 @@
 class Solution {
 public:
-    vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        vector<vector<string>> ret;
-        if (strs.size() == 0) return ret;
-
-        unordered_map<int, vector<int>> hash_map;
-        vector<int> map(26,0);
-        vector<int> count;
-        vector<string> temp;
-        int hash;
-        int kernel;
-        for (int i = 0; i < strs.size(); i++) {
-            map = vector<int> (26,0);
-            count.clear();
-            hash = 0;
-            for (auto j : strs[i]) {
-                map[j - 'a']++;    
-                
-            }
-            for (int j = 0; j < map.size(); j++) {
-                if (j % 2 == 0 && j % 3 == 0) {
-                    kernel = 12;
-                } else {
-                    kernel = 3;
-                }
-                hash += (map[j] * map[j] * map[j]) * j * j * kernel;
-                hash = hash >> 1; 
-            }
-
-
-            
-            if (hash_map.find(hash) != hash_map.end()) {
-                count.push_back(i);
-                hash_map.insert(make_pair(hash, count));
-            } else {
-                hash_map[hash].push_back(i);
-            }
-        }
-
-        for (auto vk : hash_map) {
-            temp.clear();
-            for (auto j : vk.second) {
-                temp.push_back(strs[j]);
-            }
-            ret.push_back(temp);
-        }
+    int m, n;
+    int maxCompatibilitySum(vector<vector<int>>& students, vector<vector<int>>& mentors) {
+        int ret = 0;
+        vector<vector<int>> temp(2, vector<int>(students.size(), 0));
+        this->m = students.size();
+        this->n = mentors[0].size();
+        dfs(temp, ret, 0, students, mentors);
         return ret;
+    }
+    
+private:
+    void dfs(vector<vector<int>>& temp, int& ret, int start, vector<vector<int>>& students, vector<vector<int>>& mentors) {
+        if (start == temp[0].size()) {
+            ret = max(ret, calcVal(temp[0], students, mentors));
+            temp.clear();
+            return;
+        }
+        for (int i = 0; i < this->m; i++) {
+            if (temp[1][i] == 0) {
+                temp[1][i]++;
+                temp[0][start] = i;
+                dfs(temp, ret, start+1, students, mentors);
+                temp[1][i]--;
+            }
+        }
+    }
 
+    int calcVal(vector<int>& temp, vector<vector<int>>& students, vector<vector<int>>& mentors) {
+        int ret = 0;
+        int tempA = 0;
+        int tempB = 0;
+        for (int i = 0; i < temp.size(); i++) {
+            tempA = accumulate(students[i].begin(), students[i].end(), 0);
+            tempB = accumulate(mentors[temp[i]].begin(), mentors[temp[i]].end(), 0);
+            ret = ret + min(tempA, tempB) + min(students[i].size() - tempA, students[i].size() - tempB);
+        }
+        
+        return ret;
     }
 };
