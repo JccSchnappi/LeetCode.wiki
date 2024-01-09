@@ -1,23 +1,25 @@
 class Solution {
 public:
-    int minSubArrayLen(int target, vector<int>& nums) {
-        
-        int left = 0;
-        int right = 0;
-        int temp = nums[0];
-        int ret = nums.size() + 1;
-        
-        while (right < nums.size() && left <= right) {
-            if (temp >= target) {
-                ret = min(right - left + 1, ret);
-                temp -= nums[left];
-                left++;
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {
+        vector<vector<int>> ret;
+        ret.push_back(intervals[0]);
+        if (intervals.size() == 1) {
+            return ret;
+        }
+
+        for (int j = 1; j < intervals.size(); j++) {
+            // insert into ret
+            if (intervals[j][1] < ret[0][0]) {
+                ret.insert(ret.begin(), intervals[j]);
+            } else if (intervals[j][0] > ret.back().at(1)) {
+                ret.push_back(intervals[j]);
             } else {
-                right++;
-                temp += nums[right];
+                while ()
             }
         }
-        if (ret == nums.size() + 1) {return 0;}
-        return ret;
+        
     }
+
+private:
+
 };
