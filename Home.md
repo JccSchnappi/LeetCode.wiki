@@ -1,25 +1,32 @@
 class Solution {
 public:
-    vector<vector<int>> merge(vector<vector<int>>& intervals) {
-        vector<vector<int>> ret;
-        ret.push_back(intervals[0]);
-        if (intervals.size() == 1) {
-            return ret;
-        }
+    string simplifyPath(string path) {
+        string ret;
+        if (path.size() == 1) return string('/');
 
-        for (int j = 1; j < intervals.size(); j++) {
-            // insert into ret
-            if (intervals[j][1] < ret[0][0]) {
-                ret.insert(ret.begin(), intervals[j]);
-            } else if (intervals[j][0] > ret.back().at(1)) {
-                ret.push_back(intervals[j]);
-            } else {
-                while ()
+        int left = 0;
+        int len = 1;
+        string subpath;
+        for (int i = 1; i < path.size(); i++) {
+            if (path[i] == '/' && path[i-1] == '/') {
+                left = i;
+                continue;
+            }
+            len++;
+            if (path[i] == '/') {
+                // insert
+                subpath = substr(path.begin() + left, len);
+                if (subpath == ".") {
+                    left = i;
+                    len = 1;
+                    continue;
+                } else if (subpath == "..") {
+                    // earse
+                } else {
+                    ret = ret + subpath;
+                }
             }
         }
-        
+
     }
-
-private:
-
 };
