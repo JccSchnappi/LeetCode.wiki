@@ -1,50 +1,40 @@
+
 class Solution {
+
 public:
-    string simplifyPath(string path) {
-        string ret;
-        if (path.size() == 1) return string{'/'};
+    Node* copyRandomList(Node* head) {
+        if (head == nullptr) return nullptr;
 
-
-        if (path.back() != '/') path.push_back('/');
-
-        int left = 0;
-        int len = 1;
-        string subpath;
-        for (int i = 1; i < path.size(); i++) {
-            if (path[i] == '/' && path[i-1] == '/') {
-                left = i;
-                continue;
+        Node* ret = new Node(head->val);
+        Node* temp = ret;
+        unordered_map<int, Node*> hash;
+        while (head != nullptr) {
+            Node* next;
+            Node* rand_ptr;
+            if (head->next != nullptr) {
+                if (hash.count(head->next->val) == 0) {
+                    next = new Node(head->next->val);
+                    hash.insert(make_pair(next->val, next));
+                } else {
+                    next = hash[head->next->val];
+                }
+                temp->next = next;
             }
             
-            if (path[i] == '/') {
-                // insert
-                subpath = path.substr(left, len);
-                if (subpath == "/.") {
-                    left = i;
-                    len = 1;
-                    continue;
-                } else if (subpath == "/..") {
-                    // earse
-
-                    while (ret.size() > 1 && ret.back() != '/') {
-                        ret.pop_back();
-                    }
-                    if (ret.size() >= 1) {
-                        ret.pop_back();
-                    }
-                    left = i;
-                    len = 1;
-                    continue;
+            if (head->random != nullptr) {
+                if (hash.count(head->random->val) == 0) {
+                    rand_ptr = new Node(head->random->val);
+                    hash.insert(make_pair(rand_ptr->val, rand_ptr));
                 } else {
-                    ret = ret + subpath;
-                    left = i;
-                    len = 1;
-                    continue;
+                    rand_ptr = hash[head->random->val];
                 }
+                temp->random = rand_ptr;
             }
-            len++;
+
+            head = head->next;
+            temp = next;
         }
-        if (ret.size() == 0) ret.push_back('/');
+
         return ret;
 
     }
