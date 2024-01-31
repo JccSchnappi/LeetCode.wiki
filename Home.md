@@ -1,41 +1,57 @@
-
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
 class Solution {
-
 public:
-    Node* copyRandomList(Node* head) {
-        if (head == nullptr) return nullptr;
-
-        Node* ret = new Node(head->val);
-        Node* temp = ret;
-        unordered_map<int, Node*> hash;
-        while (head != nullptr) {
-            Node* next;
-            Node* rand_ptr;
-            if (head->next != nullptr) {
-                if (hash.count(head->next->val) == 0) {
-                    next = new Node(head->next->val);
-                    hash.insert(make_pair(next->val, next));
-                } else {
-                    next = hash[head->next->val];
-                }
-                temp->next = next;
-            }
+    int countNodes(TreeNode* root) {
+        if (root == nullptr) return 0;
+        int ret = 0;
+        // inorder(root, ret);
+        // return ret;
+        height = 1;
+        TreeNode* head = root;
+        while(head->left != nullptr) {
+            height++;
+            head = head->left;
+        }
+        int count = 0;
+        if (postorder(root, 1, count)) {
+            // return count;
+            return pow(2, height-1) - 1 + count;
+        } else {
             
-            if (head->random != nullptr) {
-                if (hash.count(head->random->val) == 0) {
-                    rand_ptr = new Node(head->random->val);
-                    hash.insert(make_pair(rand_ptr->val, rand_ptr));
-                } else {
-                    rand_ptr = hash[head->random->val];
-                }
-                temp->random = rand_ptr;
-            }
-
-            head = head->next;
-            temp = next;
+            return pow(2, height) - 1;
         }
 
-        return ret;
-
     }
+private:
+    int height;
+    int postorder(TreeNode* root, int curtHeight, int& count) {
+        if (root == nullptr) {
+            if (curtHeight == height) {
+                return 1;
+            } else {
+                return -1;
+            }
+        }
+        if (postorder(root->left, curtHeight+1, count)) return count;
+        if (postorder(root->right, curtHeight+1, count)) return count;
+        if (curtHeight == height) count++;
+        return -1;
+        
+    }
+    // void inorder(TreeNode* root, int& ret) {
+    //     if (root == nullptr) return;
+    //     inorder(root->left, ret);
+    //     ret++;
+    //     inorder(root->right, ret);
+    // }
 };
