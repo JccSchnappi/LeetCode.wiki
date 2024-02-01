@@ -11,47 +11,26 @@
  */
 class Solution {
 public:
-    int countNodes(TreeNode* root) {
-        if (root == nullptr) return 0;
-        int ret = 0;
-        // inorder(root, ret);
-        // return ret;
-        height = 1;
-        TreeNode* head = root;
-        while(head->left != nullptr) {
-            height++;
-            head = head->left;
+    void flatten(TreeNode* root) {
+        if (root == nullptr) return;
+        auto ret = flattenPrivate(root);
+        return;
+    }
+
+private:
+    TreeNode* flattenPrivate(TreeNode* root) {
+        // return back node of subTree;
+        if (root == nullptr) return nullptr;
+        if (root->left == nullptr && root->right == nullptr) return root;
+        TreeNode* leftBack = flattenPrivate(root->left);
+        TreeNode* rightBack = flattenPrivate(root->right);
+        if (leftBack != nullptr) {
+            TreeNode* temp = root->right;
+            root->right= root->left;
+            root->left = nullptr;
+            leftBack->right = temp;
         }
-        int count = 0;
-        if (postorder(root, 1, count)) {
-            // return count;
-            return pow(2, height-1) - 1 + count;
-        } else {
-            
-            return pow(2, height) - 1;
-        }
+        return rightBack;
 
     }
-private:
-    int height;
-    int postorder(TreeNode* root, int curtHeight, int& count) {
-        if (root == nullptr) {
-            if (curtHeight == height) {
-                return 1;
-            } else {
-                return -1;
-            }
-        }
-        if (postorder(root->left, curtHeight+1, count)) return count;
-        if (postorder(root->right, curtHeight+1, count)) return count;
-        if (curtHeight == height) count++;
-        return -1;
-        
-    }
-    // void inorder(TreeNode* root, int& ret) {
-    //     if (root == nullptr) return;
-    //     inorder(root->left, ret);
-    //     ret++;
-    //     inorder(root->right, ret);
-    // }
-};
+};    
